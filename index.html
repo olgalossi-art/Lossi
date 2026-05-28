@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a3a6b">
+<title>Lossi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #1a3a6b;
+  --blue2:   #2856a3;
+  --white:   #f8f4ef;
+  --gold:    #e8a020;
+  --red:     #c0392b;
+  --green:   #27774a;
+  --purple:  #7b3fa0;
+  --text:    #1a1a1a;
+  --muted:   #888;
+  --radius:  20px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--white);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--blue);
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Huipil stripe decoration */
+header::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px, var(--gold) 18px,
+    var(--red) 18px, var(--red) 36px,
+    var(--green) 36px, var(--green) 54px,
+    var(--purple) 54px, var(--purple) 72px,
+    var(--gold) 72px, var(--gold) 90px
+  );
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.logo em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.lang-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.antigua-tag {
+  font-size: 0.6rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ── MAIN ── */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 14px 16px 0;
+  gap: 12px;
+}
+
+/* ── PANELS ── */
+.panels {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.panel {
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+/* EN panel — blue */
+#panel-en {
+  background: var(--blue);
+  color: var(--white);
+  border: 2px solid transparent;
+}
+#panel-en.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232,160,32,0.15);
+}
+
+/* ES panel — white with color border */
+#panel-es {
+  background: var(--white);
+  border: 2px solid #ddd;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+#panel-es.active {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgba(39,119,74,0.12);
+}
+
+.panel-header {
+  padding: 12px 14px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.panel-lang {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.flag {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.lang-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+#panel-en .lang-name { color: var(--gold); }
+#panel-es .lang-name { color: var(--blue); }
+
+.lang-sub {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#panel-en .lang-sub { color: rgba(255,255,255,0.4); }
+#panel-es .lang-sub { color: var(--muted); }
+
+/* Live dot */
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.panel.active .live-dot { opacity: 1; animation: blink 1s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+/* Huipil stripe top of ES panel */
+#panel-es::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--purple) 0px, var(--purple) 14px,
+    var(--gold) 14px, var(--gold) 28px,
+    var(--red) 28px, var(--red) 42px,
+    var(--green) 42px, var(--green) 56px,
+    var(--blue2) 56px, var(--blue2) 70px,
+    var(--purple) 70px
+  );
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+#panel-es .panel-header { padding-top: 14px; }
+
+.panel-text {
+  flex: 1;
+  padding: 4px 14px 14px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-y: auto;
+  font-weight: 400;
+}
+#panel-en .panel-text { color: rgba(255,255,255,0.92); }
+#panel-es .panel-text { color: var(--text); }
+
+.placeholder {
+  font-size: 0.85rem;
+  font-style: italic;
+  font-weight: 300;
+}
+#panel-en .placeholder { color: rgba(255,255,255,0.3); }
+#panel-es .placeholder { color: #bbb; }
+
+/* Translating badge */
+.trans-badge {
+  position: absolute;
+  bottom: 10px; right: 12px;
+  background: var(--green);
+  color: white;
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+.trans-badge.show { display: flex; }
+.spinner {
+  width: 8px; height: 8px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scrollbar */
+.panel-text::-webkit-scrollbar { width: 3px; }
+.panel-text::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 10px; }
+
+/* ── BOTTOM CONTROLS ── */
+.controls {
+  padding: 10px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Waveform bars */
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.waveform.show { opacity: 1; }
+.waveform .bar {
+  width: 3px;
+  background: var(--blue2);
+  border-radius: 10px;
+  animation: wave 1s ease-in-out infinite;
+}
+.waveform .bar:nth-child(1) { animation-delay: 0s; height: 6px; }
+.waveform .bar:nth-child(2) { animation-delay: 0.1s; height: 14px; }
+.waveform .bar:nth-child(3) { animation-delay: 0.2s; height: 20px; }
+.waveform .bar:nth-child(4) { animation-delay: 0.15s; height: 14px; }
+.waveform .bar:nth-child(5) { animation-delay: 0.05s; height: 8px; }
+.waveform .bar:nth-child(6) { animation-delay: 0.25s; height: 16px; }
+.waveform .bar:nth-child(7) { animation-delay: 0.1s; height: 10px; }
+@keyframes wave {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.3); }
+}
+
+/* Mic button */
+.mic-btn {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  border: none;
+  background: var(--blue);
+  color: white;
+  font-size: 1.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 16px rgba(26,58,107,0.35);
+  position: relative;
+}
+.mic-btn::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.mic-btn.recording {
+  background: var(--red);
+  box-shadow: 0 4px 20px rgba(192,57,43,0.4);
+  animation: mic-glow 1.5s ease-in-out infinite;
+}
+.mic-btn.recording::after {
+  border-color: rgba(192,57,43,0.4);
+  animation: ring-expand 1.5s ease-in-out infinite;
+}
+@keyframes mic-glow {
+  0%,100% { box-shadow: 0 4px 20px rgba(192,57,43,0.4); }
+  50% { box-shadow: 0 4px 28px rgba(192,57,43,0.7); }
+}
+@keyframes ring-expand {
+  0%,100% { inset: -4px; opacity: 0.6; }
+  50% { inset: -10px; opacity: 0; }
+}
+.mic-btn:active { transform: scale(0.93); }
+
+/* Status */
+.status-text {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  min-height: 1.2em;
+  text-align: center;
+}
+.status-text.active { color: var(--red); }
+
+/* Action row */
+.action-row {
+  display: flex;
+  gap: 10px;
+}
+
+.action-btn {
+  background: none;
+  border: 1.5px solid #ddd;
+  color: var(--muted);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-size: 0.75rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.action-btn:active { border-color: var(--blue); color: var(--blue); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 110px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--blue);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0;
+  transition: all 0.3s;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.error { background: var(--red); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Los<em>si</em></div>
+  <div class="header-right">
+    <div class="lang-pill">🇺🇸 EN → ES 🇬🇹</div>
+    <div class="antigua-tag">La Antigua Guatemala</div>
+  </div>
+</header>
+
+<main>
+  <div class="panels">
+
+    <div class="panel" id="panel-en">
+      <div class="panel-header">
+        <div class="panel-lang">
+          <span class="flag">🇺🇸</span>
+          <div>
+            <div class="lang-name">English</div>
+            <div class="lang-sub">El turista habla</div>
+          </div>
+        </div>
+        <div class="live-dot"></div>
+      </div>
+      <div class="panel-text" id="text-en">
+        <span class="placeholder">Presiona el micrófono y deja que el turista hable…</span>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-es">
+      <div class="panel-header">
+        <div class="panel-lang">
+          <span class="flag">🇬🇹</span>
+          <div>
+            <div class="lang-name">Español</div>
+            <div class="lang-sub">Traducción</div>
+          </div>
+        </div>
+        <div class="live-dot" style="background:var(--green)"></div>
+      </div>
+      <div class="panel-text" id="text-es">
+        <span class="placeholder">La traducción al español aparecerá aquí…</span>
+      </div>
+      <div class="trans-badge" id="trans-badge">
+        <div class="spinner"></div>
+        Traduciendo
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <div class="waveform" id="waveform">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <button class="mic-btn" id="mic-btn">🎙️</button>
+
+    <div class="status-text" id="status-text">Toca para escuchar al turista</div>
+
+    <div class="action-row">
+      <button class="action-btn" id="clear-btn">🗑 Limpiar</button>
+      <button class="action-btn" id="speak-btn">🔊 Escuchar</button>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const micBtn    = document.getElementById('mic-btn');
+const statusTxt = document.getElementById('status-text');
+const textEN    = document.getElementById('text-en');
+const textES    = document.getElementById('text-es');
+const panelEN   = document.getElementById('panel-en');
+const panelES   = document.getElementById('panel-es');
+const clearBtn  = document.getElementById('clear-btn');
+const speakBtn  = document.getElementById('speak-btn');
+const transBadge= document.getElementById('trans-badge');
+const waveform  = document.getElementById('waveform');
+const toast     = document.getElementById('toast');
+
+let recognition   = null;
+let isRecording   = false;
+let fullTranscript= '';
+let transTimeout  = null;
+let lastTranslated= '';
+let lastSpanish   = '';
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+  showToast('Usa Google Chrome para el micrófono', true);
+  micBtn.disabled = true;
+}
+
+function setupRecognition() {
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    isRecording = true;
+    micBtn.classList.add('recording');
+    micBtn.textContent = '⏹';
+    panelEN.classList.add('active');
+    waveform.classList.add('show');
+    statusTxt.textContent = 'Escuchando… el turista puede hablar';
+    statusTxt.classList.add('active');
+  };
+
+  recognition.onend = () => {
+    if (isRecording) { try { recognition.start(); } catch(e){} }
+  };
+
+  recognition.onerror = (e) => {
+    if (e.error === 'no-speech') return;
+    if (e.error === 'not-allowed') {
+      showToast('Permiso denegado. Actívalo en ajustes del navegador.', true);
+      stopRecording();
+    }
+  };
+
+  recognition.onresult = (event) => {
+    let interim = '', final = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const t = event.results[i][0].transcript;
+      event.results[i].isFinal ? (final += t + ' ') : (interim += t);
+    }
+    if (final) {
+      fullTranscript += final;
+      scheduleTranslation(fullTranscript);
+    }
+    const display = fullTranscript + (interim ? `<em style="opacity:0.45">${interim}</em>` : '');
+    textEN.innerHTML = display || '<span class="placeholder">Presiona el micrófono y deja que el turista hable…</span>';
+    textEN.scrollTop = textEN.scrollHeight;
+  };
+}
+
+function scheduleTranslation(text) {
+  clearTimeout(transTimeout);
+  transTimeout = setTimeout(() => translateText(text), 900);
+}
+
+async function translateText(text) {
+  if (!text.trim() || text.trim() === lastTranslated) return;
+  transBadge.classList.add('show');
+  panelES.classList.add('active');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: 'Eres un traductor instantáneo de inglés a español latinoamericano. Traduce de forma natural y coloquial. Responde ÚNICAMENTE con la traducción, sin comillas, sin explicaciones, sin nada más.',
+        messages: [{ role: 'user', content: `Traduce al español: ${text}` }]
+      })
+    });
+    const data = await res.json();
+    const translated = data?.content?.[0]?.text?.trim();
+    if (translated) {
+      lastTranslated = text.trim();
+      lastSpanish = translated;
+      textES.textContent = translated;
+      textES.scrollTop = textES.scrollHeight;
+    }
+  } catch(err) {
+    showToast('Error de conexión', true);
+  } finally {
+    transBadge.classList.remove('show');
+    panelES.classList.remove('active');
+  }
+}
+
+function startRecording() {
+  setupRecognition();
+  try { recognition.start(); } catch(e) { showToast('No se pudo iniciar el micrófono', true); }
+}
+
+function stopRecording() {
+  isRecording = false;
+  if (recognition) { recognition.stop(); recognition = null; }
+  micBtn.classList.remove('recording');
+  micBtn.textContent = '🎙️';
+  panelEN.classList.remove('active');
+  waveform.classList.remove('show');
+  statusTxt.textContent = 'Toca para escuchar al turista';
+  statusTxt.classList.remove('active');
+  if (fullTranscript.trim()) translateText(fullTranscript);
+}
+
+micBtn.addEventListener('click', () => isRecording ? stopRecording() : startRecording());
+
+clearBtn.addEventListener('click', () => {
+  fullTranscript = ''; lastTranslated = ''; lastSpanish = '';
+  textEN.innerHTML = '<span class="placeholder">Presiona el micrófono y deja que el turista hable…</span>';
+  textES.innerHTML = '<span class="placeholder">La traducción al español aparecerá aquí…</span>';
+  if (isRecording) stopRecording();
+});
+
+speakBtn.addEventListener('click', () => {
+  if (!lastSpanish) { showToast('Primero traduce algo'); return; }
+  const utt = new SpeechSynthesisUtterance(lastSpanish);
+  utt.lang = 'es-GT';
+  utt.rate = 0.95;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utt);
+});
+
+function showToast(msg, isError = false) {
+  toast.textContent = msg;
+  toast.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
