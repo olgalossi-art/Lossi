@@ -1,0 +1,2 @@
+# Lossi
+Traductor instantáneo 
